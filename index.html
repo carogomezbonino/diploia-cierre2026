@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Encuentro de cierre | DIPLOIA</title>
+<style>
+:root{
+  --um-blue:#143a84;
+  --text:#22304d;
+  --muted:#647598;
+  --shadow:0 18px 42px rgba(20,58,132,.10);
+  --shadow-soft:0 10px 24px rgba(20,58,132,.08);
+  --surface:#ffffff;
+  --line:#dde5f3;
+  --enc1:#ff5b60; --enc2:#f59a27;
+  --conv1:#f59a27; --conv2:#f2c52d;
+  --cos1:#72bb45; --cos2:#61b3e2;
+  --cel1:#ab5dd1; --cel2:#d18dd9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(245,154,39,.10), transparent 20%),
+    radial-gradient(circle at 92% 8%, rgba(171,93,209,.10), transparent 18%),
+    radial-gradient(circle at 85% 75%, rgba(53,147,215,.08), transparent 18%),
+    linear-gradient(180deg,#fffdfa 0%, #f7f9fe 100%);
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px, calc(100% - 32px)); margin:0 auto}
+.section{padding:82px 0}
+.section-sm{padding:58px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;
+  background:rgba(20,58,132,.06);border:1px solid rgba(20,58,132,.08);
+  color:var(--um-blue);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+.h2{font-size:clamp(34px,4vw,52px);line-height:1.08;color:var(--um-blue);margin:18px 0 14px}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.56;color:#344769;max-width:920px}
+.card{background:rgba(255,255,255,.93);border:1px solid rgba(20,58,132,.08);box-shadow:var(--shadow);border-radius:30px}
+.topbar{
+  position:sticky;top:0;z-index:80;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(20,58,132,.08)
+}
+.topbar-inner{
+  width:min(1280px, calc(100% - 18px));margin:0 auto;height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px
+}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-logo{width:48px;height:48px;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(20,58,132,.18)}
+.brand-title{font-size:14px;line-height:1.1;color:var(--um-blue);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.brand-sub{font-size:12px;color:#60708f}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.nav a{
+  padding:10px 14px;border-radius:999px;color:var(--um-blue);font-size:14px;font-weight:800;transition:.24s ease
+}
+.nav a:hover,.nav a.active{
+  background:linear-gradient(90deg, rgba(245,138,42,.14), rgba(53,147,215,.12)); box-shadow:0 6px 16px rgba(20,58,132,.08)
+}
+.hero{
+  min-height:calc(100vh - 76px);
+  display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;padding:28px 0 18px
+}
+.hero h1{font-size:clamp(50px,7vw,84px);line-height:.96;margin:18px 0 16px;color:var(--um-blue);letter-spacing:-.03em}
+.hero p{font-size:clamp(22px,2.2vw,29px);line-height:1.34;color:#314668;max-width:18ch;margin:0 0 16px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 22px}
+.meta-pill{
+  display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:18px;background:#fff;box-shadow:var(--shadow-soft);
+  border:1px solid rgba(20,58,132,.08);font-weight:700;color:var(--um-blue)
+}
+.meta-pill svg{width:20px;height:20px}
+.rotator-wrap{min-height:52px;display:flex;align-items:center}
+.rotator{font-weight:800;font-size:clamp(18px,2vw,24px);transition:opacity .35s ease,color .35s ease,transform .35s ease}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;padding:16px 22px;border:none;border-radius:18px;cursor:pointer;
+  font-size:17px;font-weight:800;transition:transform .25s ease, box-shadow .25s ease, filter .25s ease
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(20,58,132,.14);filter:saturate(1.04)}
+.btn-primary{color:#fff;background:linear-gradient(90deg,#ff5a5f 0%, #f5a623 28%, #f2c52d 48%, #11b57e 68%, #3593d7 86%, #b05ad0 100%);background-size:200% 100%;animation:gradientFlow 8s linear infinite}
+.btn-secondary{background:#fff;color:var(--um-blue);border:1px solid rgba(20,58,132,.10)}
+.hero-visual{min-height:520px;display:grid;place-items:center;position:relative}
+.hero-blur{
+  position:absolute; inset:auto 0 4% 6%; width:62%; height:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(245,138,42,.28), rgba(247,197,45,.24) 35%, rgba(114,187,69,.20) 62%, rgba(176,90,208,.12) 100%);
+  filter:blur(18px); border-radius:44% 56% 58% 42% / 52% 40% 60% 48%;
+}
+.hero-blur.two{
+  inset:0 4% auto auto; width:58%; height:64%;
+  background:radial-gradient(circle at 45% 35%, rgba(255,91,96,.18), rgba(245,154,39,.22) 28%, rgba(242,197,45,.18) 48%, rgba(17,181,126,.14) 70%, rgba(176,90,208,.14) 100%);
+}
+.hero-image-shell{
+  width:min(100%, 620px);position:relative;border-radius:40px;overflow:hidden;box-shadow:0 28px 54px rgba(20,58,132,.14);
+  background:linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.28))
+}
+.hero-image-shell img{width:100%;height:auto;display:block}
+.hero-image-shell:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 18% 78%, rgba(255,255,255,.36), transparent 28%), linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.00) 26%);
+  pointer-events:none
+}
+.hero-image-shell:after{content:"";position:absolute;inset:0;border-radius:40px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);pointer-events:none}
+.scroll-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#6d7e9c;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.scroll-hint .mouse{width:24px;height:38px;border:2px solid rgba(20,58,132,.28);border-radius:20px;position:relative}
+.scroll-hint .mouse:after{content:"";width:4px;height:8px;background:var(--um-blue);border-radius:999px;position:absolute;top:7px;left:50%;transform:translateX(-50%);animation:scrollDot 1.6s ease-in-out infinite}
+.route-wrap{position:relative}
+.route-line{
+  position:absolute;top:174px;left:10%;right:10%;height:6px;border-radius:999px;z-index:0;
+  background:linear-gradient(90deg, rgba(245,138,42,.34), rgba(176,90,208,.24), rgba(97,179,226,.34))
+}
+.route-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.route-card{
+  position:relative;overflow:hidden;min-height:340px;background:#fff;transition:transform .28s ease, box-shadow .28s ease, filter .28s ease;
+  display:flex;flex-direction:column
+}
+.route-card:hover{transform:translateY(-6px);filter:saturate(1.03)}
+.route-top{color:#fff;padding:20px 20px 24px;position:relative}
+.route-top:after{
+  content:"";position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);
+  width:58px;height:34px;background:#fff;border-radius:0 0 28px 28px;box-shadow:0 6px 10px rgba(20,58,132,.03)
+}
+.route-top h3{margin:0;font-size:20px;line-height:1.1}
+.route-body{padding:34px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.icon-round{width:66px;height:66px;border-radius:20px;background:rgba(255,255,255,.96);display:grid;place-items:center;box-shadow:0 16px 24px rgba(20,58,132,.12)}
+.icon-round svg{width:30px;height:30px}
+.route-title{font-size:20px;line-height:1.35;margin:0;color:#243553}
+.route-text{color:#566786;line-height:1.6;font-size:15px;margin:0 0 4px}
+.route-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:10px 14px;border-radius:999px;color:#fff;font-size:14px;font-weight:800;box-shadow:0 8px 18px rgba(20,58,132,.08)}
+.route-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:auto;border:none;cursor:pointer;background:#fff;color:var(--um-blue);font-weight:800;padding:14px 16px;border-radius:16px;box-shadow:0 12px 18px rgba(20,58,132,.09)}
+.route-1{border:1px solid rgba(245,91,96,.18)}
+.route-2{border:1px solid rgba(245,154,39,.18)}
+.route-3{border:1px solid rgba(114,187,69,.18)}
+.route-4{border:1px solid rgba(171,93,209,.18)}
+.route-1 .route-top{background:linear-gradient(135deg,var(--enc1),var(--enc2))}
+.route-2 .route-top{background:linear-gradient(135deg,var(--conv1),var(--conv2))}
+.route-3 .route-top{background:linear-gradient(135deg,var(--cos1),var(--cos2))}
+.route-4 .route-top{background:linear-gradient(135deg,var(--cel1),var(--cel2))}
+.route-1 .route-badge{background:linear-gradient(90deg,#ff7a62,#1eb8c5)}
+.route-2 .route-badge{background:linear-gradient(90deg,#ff8e3c,#f59a27)}
+.route-3 .route-badge{background:linear-gradient(90deg,#86b331,#7f66e0)}
+.route-4 .route-badge{background:linear-gradient(90deg,#ab5dd1,#d04ba3)}
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:120;backdrop-filter:blur(9px)}
+.modal.open{display:flex}
+.modal-panel{width:min(1020px,100%);max-height:min(88vh,920px);overflow:auto;border-radius:30px;background:#fff;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.28);border:3px solid var(--um-blue)}
+.modal-head{padding:28px 28px 20px;position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);z-index:2;border-bottom:1px solid rgba(20,58,132,.08);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.modal-head-left{display:flex;align-items:center;gap:12px}
+.modal-color-dot{width:14px;height:14px;border-radius:50%;background:var(--um-blue)}
+.modal-head h3{margin:0;font-size:34px;color:var(--um-blue)}
+.modal-close{width:46px;height:46px;border-radius:14px;border:none;background:rgba(20,58,132,.08);color:var(--um-blue);cursor:pointer;box-shadow:0 10px 20px rgba(20,58,132,.10);font-size:20px;font-weight:800}
+.modal-body{padding:24px 28px 30px}
+.callout{border-radius:24px;padding:18px 20px;background:linear-gradient(90deg, rgba(245,138,42,.08), rgba(53,147,215,.08));border:1px solid rgba(20,58,132,.08);color:#314668;line-height:1.72}
+.link-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.link-card{padding:18px;border-radius:22px;background:linear-gradient(180deg,#fff,#f7f9ff);border:1px solid rgba(20,58,132,.09);box-shadow:var(--shadow-soft);transition:.25s ease}
+.link-card:hover{transform:translateY(-3px)}
+.link-card strong{display:block;color:var(--um-blue);font-size:18px}
+.link-card span{display:block;margin-top:8px;color:#5b6c8d;line-height:1.5}
+.group-grid{display:grid;gap:16px;margin-top:18px}
+.group-card{border-radius:24px;padding:18px;background:linear-gradient(180deg,#fff,#f8fbff);box-shadow:0 16px 24px rgba(20,58,132,.08);border:2px solid rgba(20,58,132,.12)}
+.group-card h4{margin:0 0 12px;font-size:22px}
+.group-links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.group-link{padding:14px 16px;border-radius:18px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow-soft)}
+.group-link small{display:block;font-size:12px;font-weight:700;opacity:.92}
+.b-a{border-color:#ff7b64}.b-a h4{color:#d94c44}
+.b-a2{border-color:#ffb15a}.b-a2 h4{color:#c97517}
+.b-bc{border-color:#7dc7ff}.b-bc h4{color:#2370c1}
+.b-d{border-color:#79c96c}.b-d h4{color:#2c8c3f}
+.b-e{border-color:#c485ea}.b-e h4{color:#8a43bc}
+.bg-a{background:linear-gradient(135deg,#ff5b60,#f59a27)}
+.bg-a2{background:linear-gradient(135deg,#f59a27,#f2c52d);color:#3c2b00}
+.bg-bc{background:linear-gradient(135deg,#3593d7,#7d5fe0)}
+.bg-d{background:linear-gradient(135deg,#72bb45,#19b17e)}
+.bg-e{background:linear-gradient(135deg,#ab5dd1,#d18dd9)}
+.lab-shell{display:grid;grid-template-columns:.88fr 1.12fr;gap:24px;align-items:start;margin-top:28px}
+.wheel-card,.lab-controls{padding:26px}
+.wheel-wrap{position:relative;width:min(100%, 400px);aspect-ratio:1/1;margin:0 auto 16px}
+.wheel{width:100%;height:100%;border-radius:50%;background:conic-gradient(from 90deg,#5b6be8 0 72deg,#ff7a5c 72deg 144deg,#f7c934 144deg 216deg,#2ab57e 216deg 288deg,#4aa0df 288deg 360deg);box-shadow:0 22px 34px rgba(20,58,132,.16), inset 0 0 0 10px rgba(255,255,255,.72);position:relative;transition:transform 1.3s cubic-bezier(.16,.87,.35,.99)}
+.wheel:after{content:"";position:absolute;inset:18%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,58,132,.08),0 10px 24px rgba(20,58,132,.08)}
+.wheel-center{position:absolute;inset:36%;display:grid;place-items:center;z-index:2;border-radius:50%;background:linear-gradient(180deg,#fff,#f4f7fc);box-shadow:0 12px 22px rgba(20,58,132,.12)}
+.pointer{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid var(--um-blue);filter:drop-shadow(0 10px 12px rgba(20,58,132,.18))}
+.wheel-labels span{position:absolute;left:50%;top:50%;transform-origin:0 0;font-weight:800;color:#fff;text-shadow:0 2px 7px rgba(0,0,0,.16);font-size:14px}
+.wheel-labels span:nth-child(1){transform:translate(-8px,-8px) rotate(-55deg) translate(0,-150px)}
+.wheel-labels span:nth-child(2){transform:translate(-8px,-8px) rotate(15deg) translate(0,-150px)}
+.wheel-labels span:nth-child(3){transform:translate(-8px,-8px) rotate(85deg) translate(0,-150px)}
+.wheel-labels span:nth-child(4){transform:translate(-8px,-8px) rotate(155deg) translate(0,-150px)}
+.wheel-labels span:nth-child(5){transform:translate(-8px,-8px) rotate(225deg) translate(0,-150px)}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid rgba(20,58,132,.1);background:#fff;color:var(--um-blue);border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;transition:.22s ease}
+.chip.active,.chip:hover{background:linear-gradient(90deg, rgba(245,138,42,.12), rgba(53,147,215,.12));box-shadow:0 8px 16px rgba(20,58,132,.08)}
+.field label{display:block;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#617399;margin-bottom:8px}
+.input{width:100%;border:1px solid rgba(20,58,132,.16);border-radius:16px;padding:14px 15px;font-size:16px;background:#fff;color:#243553;outline:none}
+.result-card{margin-top:18px;padding:22px;border-radius:24px;background:linear-gradient(180deg,#fff,#f7f9fe);border:1px solid rgba(20,58,132,.1);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.result-card:before{content:"";position:absolute;inset:auto -12% -36% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(245,138,42,.12), rgba(53,147,215,.10), transparent 72%)}
+.result-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(20,58,132,.06);color:var(--um-blue);font-weight:800;font-size:13px}
+.result-text{font-size:clamp(22px,2.2vw,30px);line-height:1.46;margin:14px 0 0;position:relative;z-index:1}
+.result-text strong{color:var(--um-blue)}
+.helper{font-size:14px;color:#6a7a98;margin-top:8px;position:relative;z-index:1}
+.lab-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.small-note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:6px}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:28px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(20,58,132,.08)}
+.flip-card{perspective:1200px;min-height:238px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;min-height:238px;transform-style:preserve-3d;transition:transform .7s ease}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border-right:1px solid rgba(20,58,132,.06);border-bottom:1px solid rgba(20,58,132,.06)}
+.flip-front img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease, filter .35s ease}
+.flip-front:hover img{transform:scale(1.028);filter:saturate(1.06)}
+.flip-back{transform:rotateY(180deg);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.flip-back h3{margin:0 0 10px;font-size:34px}
+.flip-back p{margin:0;line-height:1.58;font-size:18px}
+.bg-ec1{background:linear-gradient(135deg,#f58a2a,#ffba62)}
+.bg-ec2{background:linear-gradient(135deg,#ff5a5f,#ff8a78)}
+.bg-ec3{background:linear-gradient(135deg,#11b57e,#66d0a3)}
+.bg-ec4{background:linear-gradient(135deg,#b05ad0,#db90ea)}
+.bg-ec5{background:linear-gradient(135deg,#3593d7,#73c0f1)}
+.bg-tfi{background:linear-gradient(135deg,#f2c52d,#ffe27c);color:#3d2d00}
+.bg-jam1{background:linear-gradient(135deg,#f7686e,#17b79b)}
+.bg-jam2{background:linear-gradient(135deg,#53a1d6,#f1ce37)}
+.bg-webinar{background:linear-gradient(135deg,#ff7d3b,#11b57e,#6c7cf0)}
+.final-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.final-link{position:relative;overflow:hidden;padding:22px;min-height:212px;border-radius:28px;background:linear-gradient(180deg,#ffffff,#f8fbff);border:1px solid rgba(20,58,132,.08);box-shadow:var(--shadow);transition:transform .22s ease}
+.final-link:hover{transform:translateY(-3px)}
+.final-link:before{content:"";position:absolute;inset:auto -20% -38% auto;width:180px;height:180px;border-radius:50%;opacity:.14}
+.final-link.podcast:before{background:#ab5dd1}
+.final-link.manifiesto:before{background:#f59a27}
+.final-link.mapa:before{background:#11b57e}
+.final-link h3{margin:14px 0 10px;color:var(--um-blue);font-size:28px}
+.final-link p{margin:0;color:#4f6080;line-height:1.6}
+.svg-box{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff}
+.svg-box svg{width:28px;height:28px}
+.podcast .svg-box{background:linear-gradient(135deg,#ab5dd1,#7d5fe0)}
+.manifiesto .svg-box{background:linear-gradient(135deg,#ff8f3f,#f5c52d)}
+.mapa .svg-box{background:linear-gradient(135deg,#11b57e,#53a1d6)}
+.takeaway-box{padding:28px}
+.words{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.word{padding:14px 18px;border-radius:999px;background:#fff;border:1px solid rgba(20,58,132,.08);color:var(--um-blue);font-weight:800;box-shadow:0 6px 16px rgba(20,58,132,.06), 0 0 0 6px rgba(255,255,255,.42) inset;cursor:pointer;transition:.22s ease}
+.word:hover,.word.active{transform:translateY(-2px) scale(1.05);background:linear-gradient(180deg,#fff,#f7fbff);box-shadow:0 14px 26px rgba(20,58,132,.12), 0 0 0 6px rgba(255,255,255,.58) inset}
+.activated-phrase{margin-top:22px;min-height:112px;padding:24px 24px;border-radius:24px;background:linear-gradient(180deg,#fff,#f8fbff);border:1px solid rgba(20,58,132,.08);color:#425472;line-height:1.72;box-shadow:0 10px 20px rgba(20,58,132,.05);font-size:18px;transition:box-shadow .3s ease, transform .3s ease, border-color .3s ease}
+.activated-phrase.active{box-shadow:0 18px 30px rgba(20,58,132,.12);border-color:rgba(20,58,132,.16);transform:translateY(-1px)}
+.survey-box{margin-top:28px;padding:28px;border-radius:28px;background:linear-gradient(135deg, rgba(255,143,63,.10), rgba(245,197,45,.10), rgba(83,161,214,.10));border:1px solid rgba(20,58,132,.08);box-shadow:var(--shadow)}
+.survey-box h3{margin:0 0 10px;color:var(--um-blue);font-size:30px}
+.survey-box p{margin:0;color:#425472;line-height:1.7;font-size:17px}
+.survey-btn{margin-top:18px;display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:800;background:linear-gradient(90deg,#ff8f3f,#f5c52d);border-radius:18px;padding:16px 20px;box-shadow:0 14px 24px rgba(0,0,0,.12)}
+.closing-banner{margin-top:26px;padding:28px;border-radius:30px;background:linear-gradient(100deg, rgba(20,58,132,.95), rgba(52,147,215,.86));color:#fff;box-shadow:0 24px 40px rgba(20,58,132,.18)}
+.closing-banner p{font-size:clamp(18px,2vw,24px);line-height:1.55;margin:0}
+.footer{padding:28px 0 46px;text-align:center;color:#687898}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@keyframes gradientFlow{0%{background-position:0 0}100%{background-position:200% 0}}
+@keyframes scrollDot{0%{opacity:0; transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0; transform:translate(-50%,12px)}}
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:40px}
+  .hero p{max-width:none}
+  .route-grid,.lab-shell,.journey-grid,.final-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .topbar-inner{height:auto;padding:12px 0;align-items:flex-start}
+  .nav a{font-size:13px;padding:9px 12px}
+  .hero h1{font-size:46px}
+  .hero p{font-size:22px}
+  .route-line{display:none}
+  .route-grid,.lab-shell,.journey-grid,.final-grid,.group-links,.link-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <div class="brand-logo"><img src="logo_header.png" alt="Logo DIPLOIA"></div>
+      <div>
+        <div class="brand-title">Diplomatura en IA y Práctica Docente</div>
+        <div class="brand-sub">Universidad de Mendoza · Encuentro de cierre</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#ruta">Ruta</a>
+      <a href="#laboratorio">Prompts</a>
+      <a href="#recordar">Recorrido</a>
+      <a href="#celebrar">Celebrar</a>
+      <a href="#encuesta">Encuesta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="container hero reveal">
+  <div>
+    <span class="eyebrow">Cohorte 1 · cierre sincrónico</span>
+    <h1>Encuentro de cierre</h1>
+    <p>Para reconocer el recorrido, intercambiar aprendizajes y proyectar qué sigue.</p>
+    <div class="rotator-wrap"><div class="rotator" id="rotator">La diplomatura finaliza y abre nuevos caminos.</div></div>
+    <div class="hero-meta">
+      <div class="meta-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        Martes 21 de abril · 19:00 h
+      </div>
+      <div class="meta-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>
+        90 minutos sincrónicos
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#ruta">Explorar el cierre</a>
+      <a class="btn btn-secondary" href="#laboratorio">Ir al laboratorio de prompts</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-blur"></div>
+    <div class="hero-blur two"></div>
+    <div class="hero-image-shell">
+      <img src="hero.png" alt="Imagen del encuentro de cierre">
+    </div>
+    <div class="scroll-hint"><div class="mouse"></div>Deslizá</div>
+  </div>
+</section>
+
+<section class="section-sm" id="ruta">
+  <div class="container route-wrap reveal">
+    <span class="eyebrow">Ruta del encuentro</span>
+    <h2 class="h2">Recorremos juntos este cierre</h2>
+    <p class="lead">Cuatro momentos para encender ideas, conversar nuestros TFI, recuperar hallazgos y celebrar lo construido.</p>
+    <div class="route-line"></div>
+    <div class="route-grid">
+      <article class="card route-card route-1" id="encender">
+        <div class="route-top"><h3>1. Encender</h3></div>
+        <div class="route-body">
+          <div class="icon-round" style="color:#f59a27"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M2 12h2"/><path d="M19.07 4.93l-1.41 1.41"/><path d="M20 12h2"/><path d="M12 6a5 5 0 0 0-3 9c.61.46 1 1.16 1 1.92V17h4v-.08c0-.76.39-1.46 1-1.92A5 5 0 0 0 12 6Z"/></svg></div>
+          <h4 class="route-title">Abrimos el encuentro con ideas, chispas y preguntas.</h4>
+          <p class="route-text">Probamos prompts, activamos la conversación y nos preparamos para entrar en diálogo.</p>
+          <span class="route-badge">Chat activo</span>
+          <button class="route-cta" data-modal="encender">Abrir momento</button>
+        </div>
+      </article>
+      <article class="card route-card route-2" id="conversar">
+        <div class="route-top"><h3>2. Conversar</h3></div>
+        <div class="route-body">
+          <div class="icon-round" style="color:#f59a27"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <h4 class="route-title">Ponemos los TFI en voz, en escucha y en intercambio compartido.</h4>
+          <p class="route-text">Trabajamos en salas pequeñas con fichas de diálogo y una cosecha breve por grupo.</p>
+          <span class="route-badge">Trabajo en salas</span>
+          <button class="route-cta" data-modal="conversar">Abrir momento</button>
+        </div>
+      </article>
+      <article class="card route-card route-3">
+        <div class="route-top"><h3>3. Cosechar</h3></div>
+        <div class="route-body">
+          <div class="icon-round" style="color:#43ab76"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V9"/><path d="M5 15c0-3.5 2.5-6 5.5-6S16 11 16 14c0 4-3 6-4 8-1-2-7-3-7-9 0-3 2.4-5 5.3-5 1.6 0 3 .5 4.2 1.5"/></svg></div>
+          <h4 class="route-title">Nombramos hallazgos, tensiones y conclusiones que merecen quedar en común.</h4>
+          <p class="route-text">Cada grupo comparte dos ideas fuertes para el plenario y la síntesis final.</p>
+          <span class="route-badge">Síntesis compartida</span>
+          <button class="route-cta" data-modal="cosechar">Abrir momento</button>
+        </div>
+      </article>
+      <article class="card route-card route-4" id="celebrar">
+        <div class="route-top"><h3>4. Celebrar</h3></div>
+        <div class="route-body">
+          <div class="icon-round" style="color:#bf62d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8M12 3v5"/><path d="M7 8h10"/><path d="M8 8v4a4 4 0 0 0 8 0V8"/><path d="M6 22h12"/><path d="M12 16v6"/><path d="m19 5 2 2m-16 0-2 2"/></svg></div>
+          <h4 class="route-title">Cerramos con una producción compartida, una foto y un brindis final.</h4>
+          <p class="route-text">Recuperamos el recorrido en distintos lenguajes y celebramos el trabajo de la cohorte.</p>
+          <span class="route-badge">Momento sorpresa</span>
+          <button class="route-cta" data-modal="celebrar">Abrir momento</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="laboratorio">
+  <div class="container reveal">
+    <span class="eyebrow">Laboratorio de prompts</span>
+    <h2 class="h2">Giramos la ruleta y creamos prompts</h2>
+    <p class="lead">Elegí un tono, sumá una palabra clave si querés y obtené un prompt directo, natural y listo para usar durante el encuentro.</p>
+    <div class="lab-shell">
+      <div class="card wheel-card">
+        <div style="font-weight:800;color:var(--um-blue);font-size:24px;margin-bottom:12px">Ruleta creativa</div>
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <div class="wheel" id="wheel"></div>
+          <div class="wheel-center"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--um-blue)" stroke-width="1.9"><path d="M5 12l14-7-4 14-3-5-7-2z"/><path d="m11 13 4 6"/></svg></div>
+          <div class="wheel-labels">
+            <span>Reflexivo</span><span>Creativo</span><span>Divertido</span><span>Visual</span><span>Desafiante</span>
+          </div>
+        </div>
+        <div class="small-note">La ruleta ahora genera prompts directos, naturales y listos para usar en el encuentro.</div>
+        <div class="lab-actions">
+          <button class="btn btn-primary" id="spinBtn" type="button">Girar la ruleta</button>
+          <button class="btn btn-secondary" id="copyBtn" type="button">Copiar prompt</button>
+        </div>
+      </div>
+      <div class="card lab-controls">
+        <div class="field">
+          <label>Tono</label>
+          <div class="chip-row" id="toneChips">
+            <button class="chip active" data-tone="reflexivo">Reflexivo</button>
+            <button class="chip" data-tone="creativo">Creativo</button>
+            <button class="chip" data-tone="divertido">Divertido</button>
+            <button class="chip" data-tone="visual">Visual</button>
+            <button class="chip" data-tone="desafiante">Desafiante</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label>Palabra o eje que querés que aparezca</label>
+          <input class="input" id="requiredWords" placeholder="Ej.: ética, evaluación, sesgos, aula, ciudadanía digital">
+        </div>
+        <div class="result-card">
+          <span class="result-tag" id="resultToneTag">Tono actual: Reflexivo</span>
+          <div class="result-text" id="promptResult"><strong>Analizá</strong> una decisión de enseñanza con IA que hayas tomado en tu TFI. ¿Qué cambiarías hoy y por qué?</div>
+          <div class="helper">Hay muchas opciones por tono y el generador evita repetir siempre la misma formulación.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" id="recordar">
+  <div class="container reveal">
+    <span class="eyebrow">Recordamos nuestro recorrido</span>
+    <h2 class="h2">Espacios curriculares, JAM y Webinar</h2>
+    <p class="lead">Cada tarjeta se da vuelta para recordar una idea o un sentido de ese momento del trayecto.</p>
+    <div class="journey-grid">
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="ec1.png" alt="EC1"></div><div class="flip-face flip-back bg-ec1"><h3>EC1</h3><p>Nombramos marcos, preguntas y primeros sentidos para pensar la IA en educación.</p></div></div></article>
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="ec2.png" alt="EC2"></div><div class="flip-face flip-back bg-ec2"><h3>EC2</h3><p>Exploramos herramientas, usos posibles y criterios para crear con mayor intención pedagógica.</p></div></div></article>
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="ec3.png" alt="EC3"></div><div class="flip-face flip-back bg-ec3"><h3>EC3</h3><p>Pensamos la evaluación, la retroalimentación y las evidencias desde una mirada situada.</p></div></div></article>
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="ec4.png" alt="EC4"></div><div class="flip-face flip-back bg-ec4"><h3>EC4</h3><p>Diseñamos experiencias con IA en clave transformadora, crítica y creativa.</p></div></div></article>
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="ec5.png" alt="EC5"></div><div class="flip-face flip-back bg-ec5"><h3>EC5</h3><p>Profundizamos la dimensión ética, ciudadana y prospectiva del trabajo educativo con IA.</p></div></div></article>
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="tfi.png" alt="TFI"></div><div class="flip-face flip-back bg-tfi"><h3>TFI</h3><p>Convertimos ideas, búsquedas y marcos en una producción final con sentido pedagógico.</p></div></div></article>
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="jam1.png" alt="JAM 1"></div><div class="flip-face flip-back bg-jam1"><h3>JAM 1</h3><p>Co-creamos y abrimos la inteligencia colectiva en un formato más experimental.</p></div></div></article>
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="jam2.png" alt="JAM 2"></div><div class="flip-face flip-back bg-jam2"><h3>JAM 2</h3><p>Volvimos a poner en juego la práctica con experiencias transformadoras.</p></div></div></article>
+      <article class="flip-card" data-flip><div class="flip-inner"><div class="flip-face flip-front"><img src="webinar.png" alt="Webinar"></div><div class="flip-face flip-back bg-webinar"><h3>Webinar</h3><p>Escuchamos otras voces, conectamos casos y expandimos el recorrido en nuevos lenguajes.</p></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:72px" id="celebrar">
+  <div class="container reveal">
+    <span class="eyebrow">Celebrar · Lo que aparecerá al final</span>
+    <h2 class="h2">Nuestro recorrido en distintos lenguajes</h2>
+    <p class="lead">Abrimos formatos diversos para volver sobre lo vivido y compartir una síntesis creada en conjunto.</p>
+    <div class="final-grid">
+      <a class="final-link podcast" href="https://notebooklm.google.com/notebook/a3846fc9-bfca-4550-a677-4bd8b709ad63?authuser=3" target="_blank" rel="noopener noreferrer">
+        <div class="svg-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3M8 21h8"/></svg></div>
+        <h3>Podcast</h3><p>Una síntesis en audio que recupera el recorrido de la cohorte, sus hallazgos y preguntas.</p>
+      </a>
+      <a class="final-link manifiesto" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+        <div class="svg-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h4M10 17h6M10 9h2"/></svg></div>
+        <h3>Manifiesto</h3><p>Un texto colectivo para nombrar lo que aprendimos, lo que nos interpeló y lo que sigue en nuestras prácticas.</p>
+      </a>
+      <a class="final-link mapa" href="https://monica.im/tools/ai-mind-map-maker" target="_blank" rel="noopener noreferrer">
+        <div class="svg-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <h3>Mapa de aprendizajes</h3><p>Una visualización de conceptos, tensiones y conexiones que resumen el camino recorrido por la diplo.</p>
+      </a>
+    
+      <a class="final-link manifiesto" href="https://drive.google.com/file/d/1HoPzkEJkz5nW4Gt_x2cbUuz8jqK5Ldz2/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <div class="svg-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V7a2 2 0 0 1 2-2h8l6 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 5v6h6"/><path d="M10 12v6M7 15l3-3 3 3"/></svg></div>
+        <h3>Palabras de quienes acompañaron</h3>
+        <p>Abrimos el saludo de la profesora Silvia Anabitarte (EC3), en nombre de quienes acompañaron este recorrido desde la universidad.</p>
+      </a>
+</div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container reveal">
+    <span class="eyebrow">Lo que nos llevamos</span>
+    <h2 class="h2">Palabras que vuelven con nosotros/as</h2>
+    <p class="lead">Reducí la cantidad de palabras para que cada una tenga más peso reflexivo, pedagógico y tecnológico en relación con la IA.</p>
+    <div class="card takeaway-box">
+      <div class="words">
+        <span class="word" data-phrase="<strong>Ética:</strong> trabajar con IA en educación nos exige decidir con responsabilidad, cuidado y criterio sobre sus efectos.">ética</span>
+        <span class="word" data-phrase="<strong>Criterio docente:</strong> la IA no reemplaza el juicio pedagógico; lo vuelve más necesario y más visible.">criterio docente</span>
+        <span class="word" data-phrase="<strong>Mediación:</strong> en escenarios con IA, sigue siendo central el modo en que acompañamos, explicamos y damos sentido.">mediación</span>
+        <span class="word" data-phrase="<strong>Sesgos:</strong> reconocerlos es parte del trabajo educativo con IA y de una alfabetización crítica más profunda.">sesgos</span>
+        <span class="word" data-phrase="<strong>Evaluación:</strong> la IA nos obliga a revisar qué valoramos, qué evidencias buscamos y cómo acompañamos el aprender.">evaluación</span>
+        <span class="word" data-phrase="<strong>Creatividad:</strong> bien integrada, la IA puede abrir nuevas formas de imaginar, producir y ensayar ideas.">creatividad</span>
+        <span class="word" data-phrase="<strong>Tecnopedagogía:</strong> la tecnología cobra valor cuando responde a una intención formativa y a un diseño consciente.">tecnopedagogía</span>
+        <span class="word" data-phrase="<strong>Ciudadanía digital:</strong> educar con IA también implica formar modos de participar, producir y convivir en entornos mediados.">ciudadanía digital</span>
+        <span class="word" data-phrase="<strong>Soberanía cognitiva:</strong> implica sostener la capacidad de pensar por cuenta propia frente a algoritmos, automatizaciones y economías de la atención.">soberanía cognitiva</span>
+        <span class="word" data-phrase="<strong>Sedentarismo cognitivo:</strong> nos alerta sobre el riesgo de delegar en la IA el esfuerzo intelectual, la memoria, la decisión y la creatividad.">sedentarismo cognitivo</span>
+        <span class="word" data-phrase="<strong>Multialfabetismo:</strong> hoy leer, interpretar y crear con texto, imagen, sonido y datos ya no puede pensarse por fuera de la IA.">multialfabetismo</span>
+        <span class="word" data-phrase="<strong>Enfoque RTD:</strong> un uso de IA responsable, transparente y documentado requiere explicitar decisiones, criterios y huellas del proceso.">enfoque RTD</span>
+        <span class="word" data-phrase="<strong>Solucionismo tecnológico:</strong> nos recuerda que la tecnología no resuelve por sí sola problemas complejos, pedagógicos y humanos.">solucionismo tecnológico</span>
+        <span class="word" data-phrase="<strong>Humanismo digital:</strong> mantiene al ser humano en el centro para que la IA amplifique el florecimiento humano y no lo subordine.">humanismo digital</span>
+      </div>
+      <div class="activated-phrase" id="activatedPhrase">Seleccioná una palabra para activar una reflexión vinculada con ese eje del recorrido.</div>
+
+      <div class="survey-box" id="encuesta">
+        <h3>Tu mirada es parte del cierre</h3>
+        <p>Nos ayuda a seguir construyendo propuestas con sentido. Si podés, te invitamos a completar la encuesta de valoración sobre la diplomatura, la experiencia metodológica y el acompañamiento del equipo.</p>
+        <a class="survey-btn" href="https://form.jotform.com/261075838176061" target="_blank" rel="noopener noreferrer">
+          Completar encuesta de valoración
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="closing-banner">
+        <p><strong>En este cierre no baja el telón.</strong> Enseñar con IA no es delegar el acto de educar, sino profundizar, con mayor conciencia, el sentido pedagógico, ético y humano de la enseñanza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">DIPLOIA · Universidad de Mendoza · Cierre de cohorte</div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-panel" id="modalPanel">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <div class="modal-color-dot" id="modalDot"></div>
+        <h3 id="modalTitle">Momento</h3>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const phrases = [
+  {text:'La diplomatura finaliza y abre nuevos caminos.', color:'#f58a2a'},
+  {text:'La IA no reemplaza esta voz colectiva: la amplifica.', color:'#11b57e'},
+  {text:'Cada TFI abre una conversación pedagógica.', color:'#b05ad0'},
+  {text:'No venimos a exponer: venimos a conversar lo que construimos.', color:'#3593d7'}
+];
+let pIndex = 0;
+const rot = document.getElementById('rotator');
+rot.style.color = phrases[0].color;
+setInterval(() => {
+  rot.style.opacity = 0;
+  rot.style.transform = 'translateY(8px)';
+  setTimeout(() => {
+    pIndex = (pIndex + 1) % phrases.length;
+    rot.textContent = phrases[pIndex].text;
+    rot.style.color = phrases[pIndex].color;
+    rot.style.opacity = 1;
+    rot.style.transform = 'translateY(0)';
+  }, 240);
+}, 2800);
+
+const modalConfig = {
+  encender: {
+    color:'#ff7b64',
+    title:'Encender',
+    body: `
+      <div class="callout">Escribimos prompts en el chat que representen nuestra experiencia y abran el diálogo.</div>
+      <p style="margin-top:18px;line-height:1.7">Podemos probar algunos en el <a href="#laboratorio" style="color:var(--um-blue);font-weight:800">laboratorio de prompts</a>.</p>
+      <div class="link-grid">
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://gemini.google.com/gem/1Ox5TGfz9o8FThy99x2j074bhQP0bdzMX?usp=sharing"><strong>GEMS</strong><span>Ir al ecosistema</span></a>
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/"><strong>GPT</strong><span>Ir al ecosistema</span></a>
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://claude.ai/project/019da778-12ba-711e-b5c2-8cb7a9b433db"><strong>Claude</strong><span>Ir al ecosistema</span></a>
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://chat.qwen.ai/"><strong>Qwen</strong><span>Ir al ecosistema</span></a>
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://manus.im/app"><strong>Manus</strong><span>Ir al ecosistema</span></a>
+      </div>`
+  },
+  conversar: {
+    color:'#f2a13a',
+    title:'Conversar',
+    body: `
+      <div class="callout">Ponemos nuestros TFI en voz, en diálogo y en escucha compartida. Cada sala trabaja con una ficha de diálogo y elige una persona para cosechar ideas.</div>
+      <ul style="line-height:1.7">
+        <li>Salas pequeñas (4 a 5 personas).</li>
+        <li>Sin defensa formal, con reflexión situada.</li>
+      </ul>
+      <div class="group-grid">
+        <div class="group-card b-a">
+          <h4>Grupo Opción A</h4>
+          <div class="group-links">
+            <a class="group-link bg-a" target="_blank" rel="noopener noreferrer" href="https://padlet.com/educatecno/breakout-room/ke9KqzY15Vxx2YQG-1OL2bZeMBK6WvaK3">Mapa de la sala <small>Padlet</small></a>
+            <a class="group-link bg-a" target="_blank" rel="noopener noreferrer" href="https://app.napkin.ai/page/CgoiCHByb2Qtb25lEiwKBFBhZ2UaJDExOTllMGQ5LWUwNmEtNDA1YS04YmMxLWNkMzY4YTEzZjg2Zg?s=1">Espacio de intercambio <small>Napkin</small></a>
+          </div>
+        </div>
+        <div class="group-card b-a2">
+          <h4>Grupo Opción A (2)</h4>
+          <div class="group-links">
+            <a class="group-link bg-a2" target="_blank" rel="noopener noreferrer" href="https://padlet.com/educatecno/breakout-room/ke9KqzY15Vxx2YQG-1OL2bZeMBK6WvaK3">Mapa de la sala <small>Padlet</small></a>
+            <a class="group-link bg-a2" target="_blank" rel="noopener noreferrer" href="https://app.napkin.ai/page/CgoiCHByb2Qtb25lEiwKBFBhZ2UaJDk4MWE3MGMwLWU3MjctNDBmYy04N2RmLTQ4YTRkMzZjNDQyYg?s=1">Espacio de intercambio <small>Napkin</small></a>
+          </div>
+        </div>
+        <div class="group-card b-bc">
+          <h4>Grupo Opción B y C</h4>
+          <div class="group-links">
+            <a class="group-link bg-bc" target="_blank" rel="noopener noreferrer" href="https://padlet.com/educatecno/breakout-room/7PY5qNlW9rmG4Ba8-1OL2bZeMBK6WvaK3">Mapa sala B <small>Padlet</small></a>
+            <a class="group-link bg-bc" target="_blank" rel="noopener noreferrer" href="https://app.napkin.ai/page/CgoiCHByb2Qtb25lEiwKBFBhZ2UaJGYzNTI5YTNhLTA3ZGYtNDAyZi05MDNlLWIyZjc4MWE3ZDhjYQ?s=1">Intercambio B y C <small>Napkin</small></a>
+          </div>
+          <div class="group-links" style="margin-top:12px">
+            <a class="group-link bg-bc" target="_blank" rel="noopener noreferrer" href="https://padlet.com/educatecno/breakout-room/DKrG4nLyoYWKq1y3-1OL2bZeMBK6WvaK3">Mapa sala C <small>Padlet</small></a>
+            <div></div>
+          </div>
+        </div>
+        <div class="group-card b-d">
+          <h4>Grupo Opción D</h4>
+          <div class="group-links">
+            <a class="group-link bg-d" target="_blank" rel="noopener noreferrer" href="https://padlet.com/educatecno/breakout-room/mVbpvYkMZ3ja2Rkn-1OL2bZeMBK6WvaK3">Mapa de la sala <small>Padlet</small></a>
+            <a class="group-link bg-d" target="_blank" rel="noopener noreferrer" href="https://app.napkin.ai/page/CgoiCHByb2Qtb25lEiwKBFBhZ2UaJDIyOTJkNjVlLTQ0YTctNDE5ZS04YzBjLTRkYjdiNjU5M2U5Yg?s=1">Espacio de intercambio <small>Napkin</small></a>
+          </div>
+        </div>
+        <div class="group-card b-e">
+          <h4>Grupo Opción E</h4>
+          <div class="group-links">
+            <a class="group-link bg-e" target="_blank" rel="noopener noreferrer" href="https://padlet.com/educatecno/breakout-room/kxPM2kBynQVd4gbV-1OL2bZeMBK6WvaK3">Mapa de la sala <small>Padlet</small></a>
+            <a class="group-link bg-e" target="_blank" rel="noopener noreferrer" href="https://app.napkin.ai/page/CgoiCHByb2Qtb25lEiwKBFBhZ2UaJGNmNTk4N2U4LWUxODctNDhiYy1iNzE2LThkMzc2YjU4M2YxZQ?s=1">Espacio de intercambio <small>Napkin</small></a>
+          </div>
+        </div>
+      </div>`
+  },
+  cosechar: {
+    color:'#63b55d',
+    title:'Cosechar',
+    body: `
+      <div class="callout">Cada cosechador/a comparte en un minuto las dos conclusiones principales de su grupo.</div>
+      <ul style="line-height:1.7">
+        <li>Nombramos hallazgos, tensiones y frases que merecen quedar en común.</li>
+        <li>Construimos una síntesis colectiva breve y potente.</li>
+      </ul>`
+  },
+  celebrar: {
+    color:'#b36ad2',
+    title:'Celebrar',
+    body: `
+      <div class="callout">Abrimos distintas puertas para volver sobre el recorrido y compartir una síntesis creada en conjunto. También nos sacaremos una foto y brindaremos con mate 🧉, té 🍵, café ☕ o agua 💧.</div>
+      <div class="link-grid">
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://notebooklm.google.com/notebook/a3846fc9-bfca-4550-a677-4bd8b709ad63?authuser=3"><strong>Nuestro recorrido · Uno</strong><span>NotebookLM</span></a>
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://gemini.google.com/gem/1Ox5TGfz9o8FThy99x2j074bhQP0bdzMX?usp=sharing"><strong>Nuestro recorrido · Dos</strong><span>GEMS</span></a>
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/"><strong>Nuestro recorrido · Tres</strong><span>ChatGPT</span></a>
+      </div>
+      <div class="link-grid" style="margin-top:16px">
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://monica.im/tools/ai-mind-map-maker"><strong>Muestro recorrido cuatro · mapa de aprendizajes · Mónica</strong><span>Abrir herramienta</span></a>
+        <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://gitmind.com/app/docs"><strong>Gitmind</strong><span>Abrir herramienta</span></a>
+      </div>`
+  }
+};
+const modal = document.getElementById('modal');
+const panel = document.getElementById('modalPanel');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalClose = document.getElementById('modalClose');
+const modalDot = document.getElementById('modalDot');
+document.querySelectorAll('[data-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cfg = modalConfig[btn.dataset.modal];
+    modalTitle.textContent = cfg.title;
+    modalBody.innerHTML = cfg.body;
+    panel.style.borderColor = cfg.color;
+    modalClose.style.color = cfg.color;
+    modalClose.style.border = '2px solid ' + cfg.color;
+    modalDot.style.background = cfg.color;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+function closeModal(){ modal.classList.remove('open'); document.body.style.overflow = ''; }
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, {threshold:.18});
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+const navLinks = [...document.querySelectorAll('.nav a')];
+const sectionMap = {};
+navLinks.forEach(a => sectionMap[a.getAttribute('href').slice(1)] = a);
+const activeObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      navLinks.forEach(a => a.classList.remove('active'));
+      const id = entry.target.id;
+      if(sectionMap[id]) sectionMap[id].classList.add('active');
+    }
+  });
+}, {threshold:.45});
+['ruta','laboratorio','recordar','celebrar','encuesta'].forEach(id => {
+  const el = document.getElementById(id); if(el) activeObs.observe(el);
+});
+
+document.querySelectorAll('[data-flip]').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
+
+const activated = document.getElementById('activatedPhrase');
+document.querySelectorAll('.word').forEach(word => {
+  word.addEventListener('click', () => {
+    document.querySelectorAll('.word').forEach(w => w.classList.remove('active'));
+    word.classList.add('active');
+    activated.innerHTML = word.dataset.phrase;
+    activated.classList.remove('active');
+    setTimeout(() => activated.classList.add('active'), 30);
+  });
+});
+
+const toneChips = [...document.querySelectorAll('#toneChips .chip')];
+let selectedTone = 'reflexivo';
+const promptBank = {
+  reflexivo: [
+    'Analizá una decisión de enseñanza con IA que hayas tomado en tu TFI. ¿Qué cambiarías hoy y por qué?',
+    '¿Qué aprendiste sobre el uso pedagógico de la IA que hoy reformularías?',
+    '¿Qué tensión ética apareció en tu práctica con IA y cómo la resolviste?',
+    'Elegí un momento de tu recorrido en la diplomatura y explicá cómo cambió tu mirada sobre la IA.',
+    'Tomá una actividad de tu propuesta y revisala: ¿qué aportó la IA y qué siguió dependiendo de tu mediación?',
+    'Describí una situación de aula en la que la IA te obligó a repensar tu rol docente.',
+    '¿Qué pregunta pedagógica todavía te sigue abriendo el trabajo con IA?',
+    'Reflexioná sobre una decisión de evaluación vinculada con IA: ¿qué mantendrías y qué no?',
+    'Explicá cómo la IA tensionó o potenció una convicción pedagógica que ya tenías.',
+    'Recuperá una escena de tu TFI y analizá qué hubiera pasado si la IA no estuviera presente.',
+    '¿Qué límite ético considerás imprescindible cuando se integra IA en propuestas educativas?',
+    'Pensá en tu práctica: ¿qué cambió realmente y qué solo cambió en apariencia?'
+  ],
+  creativo: [
+    'Imaginá una escena de aula donde IA y docente construyen juntos una experiencia significativa.',
+    'Escribí una consigna original para que estudiantes usen IA sin perder autonomía ni pensamiento propio.',
+    'Creá una actividad breve donde la IA ayude a abrir preguntas, no solo a dar respuestas.',
+    'Inventá una propuesta en la que la IA sea un disparador creativo para producir algo nuevo.',
+    'Diseñá una escena donde la tecnología, la mediación y el error se transformen en aprendizaje.',
+    'Proponé una actividad en la que la IA ayude a personalizar recorridos sin aislar a los estudiantes.',
+    'Imaginá una experiencia donde la IA sirva para conectar áreas, lenguajes o saberes diversos.',
+    'Escribí una consigna para trabajar con IA desde una mirada lúdica pero pedagógicamente rigurosa.',
+    'Creá una situación de aula donde la IA colabore con la creatividad y no la reemplace.',
+    'Diseñá un cierre de clase con IA que deje una pregunta potente abierta.',
+    'Imaginá un uso de IA que vuelva visible algo del aprendizaje que antes costaba mirar.',
+    'Inventá una experiencia donde IA, comunidad y reflexión dialoguen con sentido.'
+  ],
+  divertido: [
+    'Imaginá que la IA llega tarde a clase: ¿cómo reorganizarías la actividad sin perder el foco pedagógico?',
+    'Escribí una escena donde la IA se equivoca y el grupo aprende más por ese error.',
+    'Inventá una situación inesperada en la que la IA se convierte en estudiante por un rato.',
+    'Contá una escena absurda pero pedagógica donde un chatbot discute con tu planificación.',
+    'Imaginá una clase en la que la IA hace una sugerencia disparatada y el grupo la transforma en una buena idea.',
+    'Escribí una consigna divertida donde la IA ayude a resolver un problema escolar imposible.',
+    'Creá una escena donde la IA y el docente no coinciden, pero de ese desacuerdo nace una actividad mejor.',
+    'Imaginá una experiencia de aula donde la IA entienda mal una consigna y eso abra una conversación valiosa.',
+    'Contá una situación donde la IA propone algo extravagante y el criterio docente la encauza.',
+    'Inventá una misión pedagógica en la que la IA sea un personaje más del grupo.',
+    'Escribí una escena donde el humor permita pensar críticamente el uso de la IA en educación.',
+    'Imaginá una clase donde la IA intenta enseñar y los estudiantes le devuelven mejores preguntas.'
+  ],
+  visual: [
+    'Describí una imagen que represente enseñar con IA hoy.',
+    'Imaginá un mapa visual del recorrido de la diplomatura.',
+    'Creá una escena visual donde se vea el impacto de la IA en la enseñanza.',
+    'Describí una infografía que sintetice tensiones, aprendizajes y decisiones pedagógicas sobre IA.',
+    'Imaginá una postal del cierre de la cohorte en la que aparezcan tecnología, comunidad y reflexión.',
+    'Escribí una descripción visual de un aula donde la IA esté presente sin ocupar el centro.',
+    'Proponé una imagen que muestre la relación entre mediación docente, evaluación e IA.',
+    'Describí una escena que represente ciudadanía digital y trabajo crítico con IA.',
+    'Imaginá un mural visual donde cada espacio curricular de la diplo deje una huella.',
+    'Escribí una descripción para una composición donde se vea creatividad, ética e inteligencia artificial.',
+    'Creá una escena visual que represente a docentes pensando con IA y no solo usando IA.',
+    'Describí una imagen institucional y cálida que simbolice este cierre.'
+  ],
+  desafiante: [
+    '¿La IA mejora o debilita el juicio docente? Argumentá con un ejemplo concreto.',
+    'Tomá posición frente al uso de IA en evaluación: ¿qué te convence y qué te preocupa?',
+    '¿Qué no debería delegarse nunca a la IA en educación?',
+    'Defendé una postura sobre los límites de la IA cuando se diseñan experiencias de aprendizaje.',
+    '¿La personalización con IA siempre mejora la enseñanza? Justificá tu respuesta.',
+    'Planteá una posición crítica sobre la automatización de tareas pedagógicas.',
+    '¿Qué riesgo ves cuando la IA empieza a ocupar lugares de decisión en la escuela o la universidad?',
+    'Argumentá por qué la mediación docente sigue siendo insustituible incluso con herramientas de IA avanzadas.',
+    '¿La IA amplía la justicia educativa o puede profundizar desigualdades? Tomá posición.',
+    'Sostené una postura sobre sesgos y responsabilidad cuando usamos IA con estudiantes.',
+    '¿Qué tensión aparece entre eficiencia tecnológica y sentido pedagógico?',
+    'Discutí si una propuesta con IA es mejor por novedosa o por la intención que la sostiene.'
+  ]
+};
+
+let pools = {};
+Object.keys(promptBank).forEach(k => pools[k] = [...promptBank[k]].sort(() => Math.random() - .5));
+function setTone(tone){
+  selectedTone = tone;
+  toneChips.forEach(ch => ch.classList.toggle('active', ch.dataset.tone === tone));
+  document.getElementById('resultToneTag').textContent = 'Tono actual: ' + tone.charAt(0).toUpperCase() + tone.slice(1);
+}
+toneChips.forEach(ch => ch.addEventListener('click', () => setTone(ch.dataset.tone)));
+
+const wheel = document.getElementById('wheel');
+let angle = 0;
+const toneOrder = ['reflexivo','creativo','divertido','visual','desafiante'];
+
+function injectKeyword(prompt, keyword){
+  if(!keyword) return prompt;
+  const clean = keyword.trim();
+  if(!clean) return prompt;
+  if(prompt.includes(clean)) return prompt;
+  return prompt + ' Integrá una referencia a ' + clean + '.';
+}
+function getPrompt(tone){
+  if(!pools[tone] || pools[tone].length === 0){
+    pools[tone] = [...promptBank[tone]].sort(() => Math.random() - .5);
+  }
+  const keyword = document.getElementById('requiredWords').value.trim();
+  let prompt = pools[tone].pop();
+  prompt = injectKeyword(prompt, keyword);
+  return prompt;
+}
+function renderPrompt(prompt){
+  const [first,...rest] = prompt.split(' ');
+  document.getElementById('promptResult').innerHTML = '<strong>' + first + '</strong> ' + rest.join(' ');
+}
+function spin(){
+  const idx = toneOrder.indexOf(selectedTone);
+  const segCenter = 72 * idx + 36;
+  angle += 1080 + (360 - segCenter);
+  wheel.style.transform = 'rotate(' + angle + 'deg)';
+  renderPrompt(getPrompt(selectedTone));
+}
+document.getElementById('spinBtn').addEventListener('click', spin);
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  try{
+    await navigator.clipboard.writeText(document.getElementById('promptResult').textContent.trim());
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Prompt copiado';
+    setTimeout(() => btn.textContent = 'Copiar prompt', 1200);
+  } catch(e){}
+});
+setTone('reflexivo');
+</script>
+</body>
+</html>
